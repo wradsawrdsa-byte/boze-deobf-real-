@@ -1,0 +1,35 @@
+package io.netty.handler.codec.socks;
+
+import io.netty.util.internal.StringUtil;
+
+public final class SocksCommonUtils {
+   public static final SocksRequest UNKNOWN_SOCKS_REQUEST = new UnknownSocksRequest();
+   public static final SocksResponse UNKNOWN_SOCKS_RESPONSE = new UnknownSocksResponse();
+   private static final char ipv6hextetSeparator = ':';
+
+   private SocksCommonUtils() {
+   }
+
+   public static String ipv6toStr(byte[] src) {
+      assert src.length == 16;
+      StringBuilder sb = new StringBuilder(39);
+      ipv6toStr(sb, src, 0, 8);
+      return sb.toString();
+   }
+
+   private static void ipv6toStr(StringBuilder sb, byte[] src, int fromHextet, int toHextet) {
+      toHextet--;
+
+      int i;
+      for (i = fromHextet; i < toHextet; i++) {
+         appendHextet(sb, src, i);
+         sb.append(':');
+      }
+
+      appendHextet(sb, src, i);
+   }
+
+   private static void appendHextet(StringBuilder sb, byte[] src, int i) {
+      StringUtil.toHexString(sb, src, i << 1, 2);
+   }
+}

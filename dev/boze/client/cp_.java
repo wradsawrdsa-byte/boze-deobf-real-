@@ -1,0 +1,45 @@
+package dev.boze.client;
+
+public class cp_ {
+   public static final cp_ Ghost = new cp_();
+   public static final cp_ Anarchy = new cp_();
+   private static final cp_[] a;
+
+   private static cp_[] a(Object[] var0) {
+      return new cp_[]{Ghost, Anarchy};
+   }
+
+   static {
+      long var9 = 74329041030653L ^ 50249787801915L;
+      Object[] var10000 = new Object[0];
+      long var10001 = -3515253445833176607L;
+      a = a(var10000);
+   }
+
+   private static String a(byte[] var0) {
+      int var1 = 0;
+      int var2;
+      char[] var3 = new char[var2 = var0.length];
+
+      for (int var4 = 0; var4 < var2; var4++) {
+         int var5;
+         if ((var5 = 255 & var0[var4]) < 192) {
+            var3[var1++] = (char)var5;
+         } else if (var5 < 224) {
+            int var6 = (char)((char)(var5 & 31) << 6);
+            var5 = var0[++var4];
+            var6 = (char)(var6 | (char)(var5 & 63));
+            var3[var1++] = (char)var6;
+         } else if (var4 < var2 - 2) {
+            int var12 = (char)((char)(var5 & 15) << '\f');
+            var5 = var0[++var4];
+            var12 = (char)(var12 | (char)(var5 & 63) << 6);
+            var5 = var0[++var4];
+            var12 = (char)(var12 | (char)(var5 & 63));
+            var3[var1++] = (char)var12;
+         }
+      }
+
+      return new String(var3, 0, var1);
+   }
+}
